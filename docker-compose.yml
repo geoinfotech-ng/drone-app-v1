@@ -1,0 +1,31 @@
+version: "3.8"
+services:
+  rtmp:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx
+    ports:
+      - "1935:1935"
+      - "8080:8080"
+    volumes:
+      - hls-data:/tmp/hls
+    restart: unless-stopped
+    depends_on:
+      - telemetry
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+  telemetry:
+    build:
+      context: .
+      dockerfile: Dockerfile.telemetry
+    expose:
+      - "3000"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 64M
+volumes:
+  hls-data:

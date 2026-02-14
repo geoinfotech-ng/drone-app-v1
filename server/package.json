@@ -1,0 +1,1 @@
+{"name":"drone-telemetry-relay","version":"1.0.0","main":"telemetry.js","dependencies":{"ws":"^8.16.0"}}

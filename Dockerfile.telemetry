@@ -1,0 +1,7 @@
+FROM node:20-alpine
+WORKDIR /app
+COPY server/package.json ./
+RUN npm install --production
+COPY server/telemetry.js ./
+EXPOSE 3000
+CMD ["node", "telemetry.js"]
